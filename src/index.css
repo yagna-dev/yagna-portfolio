@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --navy-primary: #14213d;
+  --navy-deep: #0b1426;
+  --navy-soft: #243653;
+  --ivory-warm: #f8f5e9;
+  --ivory-surface: #fdfbf4;
+  --pure-white: #ffffff;
+  --muted-blue: #64748b;
+  --border-light: #e5e1d5;
+  --border-dark: #21324f;
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--ivory-warm);
+  color: var(--navy-primary);
+}
+
+html.dark {
+  background-color: var(--navy-deep);
+  color: var(--ivory-warm);
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Signature extracted brush-stroke artwork */
+.artwork-bg {
+  background-image: url('/assets/artwork-navy-ivory.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.artwork-tile {
+  background-image: url('/assets/artwork-navy-ivory.jpg');
+  background-size: 620px auto;
+  background-repeat: repeat;
+}
+
+/* Subtle architectural editorial shadows in pure navy tones */
+.shadow-editorial {
+  box-shadow: 0 24px 60px -28px rgba(11, 20, 38, 0.24), 0 4px 16px -8px rgba(11, 20, 38, 0.08);
+}
+
+.shadow-editorial-lg {
+  box-shadow: 0 36px 80px -32px rgba(11, 20, 38, 0.34), 0 8px 24px -10px rgba(11, 20, 38, 0.14);
+}
+
+/* Slow, refined editorial marquee ribbon */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Delicate paper grain texture using pure CSS radial dots */
+.ivory-grain {
+  background-image: radial-gradient(rgba(20, 33, 61, 0.045) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .ivory-grain {
+  background-image: radial-gradient(rgba(248, 245, 233, 0.045) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8f5e9;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0b1426;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #243653;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3b537a;
+}
