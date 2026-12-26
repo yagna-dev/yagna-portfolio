@@ -77,10 +77,14 @@ test('filterProjects filters by category and search query', () => {
 });
 
 test('filterCertifications returns domain subsets cleanly', () => {
-  assert.equal(filterCertifications(certificationsData, 'All').length, certificationsData.length);
+  assert.equal(certificationsData.length, 4);
+  assert.equal(filterCertifications(certificationsData, 'All').length, 4);
   const cloudCerts = filterCertifications(certificationsData, 'Cloud & Platform');
-  assert.ok(cloudCerts.length >= 3);
+  assert.equal(cloudCerts.length, 1);
   assert.ok(cloudCerts.every((c) => c.domain === 'Cloud & Platform'));
+  const aiCerts = filterCertifications(certificationsData, 'AI & Data');
+  assert.equal(aiCerts.length, 3);
+  assert.ok(aiCerts.every((c) => c.domain === 'AI & Data'));
 });
 
 test('isValidExternalUrl rejects unsafe or blank links', () => {

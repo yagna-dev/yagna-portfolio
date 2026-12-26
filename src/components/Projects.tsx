@@ -33,9 +33,13 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="ivory-grain bg-[#F8F5E9] dark:bg-[#0B1426] py-24 sm:py-32"
+      className="relative overflow-hidden ivory-grain bg-[#F8F5E9] dark:bg-[#0B1426] py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 -right-28 h-[460px] w-[460px] rounded-full border border-[#0B1426]/[0.045] artwork-bg opacity-[0.04] [mask-image:radial-gradient(circle,black_30%,transparent_72%)]"
+      />
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#64748B] dark:text-[#94A3B8]">
@@ -48,6 +52,7 @@ export function Projects() {
               <span className="font-bold">Things I&apos;ve</span>{' '}
               <span className="font-normal text-[#243653] dark:text-[#CBD5E1]">Built.</span>
             </h2>
+            <div aria-hidden="true" className="mt-4 h-[2px] w-12 bg-[#0B1426] dark:bg-[#F8F5E9]" />
             <p className="mt-4 max-w-xl text-[15.5px] leading-[1.68] text-[#243653]/88 dark:text-[#CBD5E1]">
               Exploring ideas, solving problems and building practical solutions across web development, AI concepts and interactive logic.
             </p>
@@ -75,7 +80,7 @@ export function Projects() {
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="mt-9 flex flex-wrap items-center gap-2 border-b border-[#E5E1D5] dark:border-[#21324F] pb-5"
+          className="mt-9 flex flex-wrap items-center gap-2 border-b border-[#0B1426]/10 dark:border-[#21324F] pb-5"
         >
           {projectCategories.map((category) => {
             const active = selectedCategory === category;
@@ -141,7 +146,7 @@ export function Projects() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className={`group flex flex-col overflow-hidden rounded-[22px] border border-[#E5E1D5] dark:border-[#243653] bg-[#FFFFFF] dark:bg-[#14213D]/70 shadow-editorial transition-all duration-300 hover:-translate-y-1 hover:shadow-editorial-lg ${colClass}`}
+                  className={`group flex flex-col overflow-hidden rounded-[22px] border border-[#E5E1D5] border-t-[3px] border-t-[#0B1426] dark:border-[#243653] dark:border-t-[#F8F5E9] bg-[#FFFFFF] dark:bg-[#14213D]/70 shadow-editorial transition-all duration-300 hover:-translate-y-1 hover:border-[#14213D]/35 hover:border-t-[#0B1426] hover:shadow-editorial-lg ${colClass}`}
                 >
                   <div className="p-3 pb-0">
                     <div className="overflow-hidden rounded-[14px]">

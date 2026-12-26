@@ -190,8 +190,8 @@ export function Contact() {
           </div>
 
           {/* Warm ivory contrast form panel inside the navy spread */}
-          <div className="bg-[#F8F5E9] text-[#0B1426] p-8 sm:p-11 lg:col-span-7">
-            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+          <div className="relative overflow-hidden ivory-grain bg-[#F8F5E9] text-[#0B1426] p-8 sm:p-11 lg:col-span-7">
+            <form onSubmit={handleSubmit} noValidate className="relative z-10 space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label

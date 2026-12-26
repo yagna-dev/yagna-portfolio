@@ -6,7 +6,7 @@ export function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="bg-[#FFFFFF] dark:bg-[#0F1B33] py-24 sm:py-32 border-t border-[#E5E1D5] dark:border-[#21324F]"
+      className="ivory-grain bg-[#FFFFFF] dark:bg-[#0F1B33] py-24 sm:py-32 border-t border-[#E5E1D5] dark:border-[#21324F]"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -23,6 +23,7 @@ export function Experience() {
                 the Classroom.
               </span>
             </h2>
+            <div aria-hidden="true" className="mt-4 h-[2px] w-12 bg-[#0B1426] dark:bg-[#F8F5E9]" />
             <p className="mt-4 text-[15px] leading-[1.7] text-[#243653]/85 dark:text-[#CBD5E1]">
               Hackathons, technical competitions and virtual internship programs shaping practical engineering and teamwork skills.
             </p>

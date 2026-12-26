@@ -14,6 +14,14 @@ export function Certifications() {
   const [selectedDomain, setSelectedDomain] = useState<CertificationDomain | 'All'>('All');
   const [activeCert, setActiveCert] = useState<CertificationItem | null>(null);
 
+  const availableDomains = useMemo(
+    () =>
+      certificationDomains.filter(
+        (domain) => domain === 'All' || certificationsData.some((cert) => cert.domain === domain),
+      ),
+    [],
+  );
+
   const visibleCerts = useMemo(
     () => filterCertifications(certificationsData, selectedDomain),
     [selectedDomain],
@@ -37,7 +45,7 @@ export function Certifications() {
     <section
       id="certifications"
       aria-labelledby="certifications-heading"
-      className="bg-[#FFFFFF] dark:bg-[#0F1B33] py-24 sm:py-32 border-t border-[#E5E1D5] dark:border-[#21324F]"
+      className="ivory-grain bg-[#FFFFFF] dark:bg-[#0F1B33] py-24 sm:py-32 border-t border-[#E5E1D5] dark:border-[#21324F]"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -52,6 +60,7 @@ export function Certifications() {
               <span className="font-bold">Learning Beyond</span>{' '}
               <span className="font-normal text-[#243653] dark:text-[#CBD5E1]">Classrooms.</span>
             </h2>
+            <div aria-hidden="true" className="mt-4 h-[2px] w-12 bg-[#0B1426] dark:bg-[#F8F5E9]" />
           </div>
           <p className="max-w-md text-sm leading-[1.68] text-[#64748B] dark:text-[#CBD5E1]">
             Certifications, cohorts and virtual internship programs across AI, cloud, cybersecurity and problem-solving. Only verified dates are shown.
@@ -62,9 +71,9 @@ export function Certifications() {
         <div
           role="tablist"
           aria-label="Filter certifications by domain"
-          className="mt-9 flex flex-wrap items-center gap-2 border-b border-[#E5E1D5] dark:border-[#21324F] pb-5"
+          className="mt-9 flex flex-wrap items-center gap-2 border-b border-[#0B1426]/10 dark:border-[#21324F] pb-5"
         >
-          {certificationDomains.map((domain) => {
+          {availableDomains.map((domain) => {
             const active = selectedDomain === domain;
             return (
               <button
@@ -88,7 +97,7 @@ export function Certifications() {
           </span>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
           {visibleCerts.map((cert) => {
             const hasLink = isValidExternalUrl(cert.credentialUrl);
             return (

@@ -7,10 +7,14 @@ export function Education() {
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="ivory-grain bg-[#F8F5E9] dark:bg-[#0B1426] py-24 sm:py-32 border-t border-[#E5E1D5] dark:border-[#21324F]"
+      className="relative overflow-hidden ivory-grain bg-[#F8F5E9] dark:bg-[#0B1426] py-24 sm:py-32 border-t border-[#E5E1D5] dark:border-[#21324F]"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -left-24 h-[400px] w-[400px] rounded-full border border-[#0B1426]/[0.045] artwork-bg opacity-[0.04] [mask-image:radial-gradient(circle,black_30%,transparent_72%)]"
+      />
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="flex flex-col gap-4 border-b border-[#0B1426]/10 dark:border-[#21324F] pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#64748B] dark:text-[#94A3B8]">
               05 · Education
@@ -22,6 +26,7 @@ export function Education() {
               <span className="font-bold">My Academic</span>{' '}
               <span className="font-normal text-[#243653] dark:text-[#CBD5E1]">Journey.</span>
             </h2>
+            <div aria-hidden="true" className="mt-4 h-[2px] w-12 bg-[#0B1426] dark:bg-[#F8F5E9]" />
           </div>
           <p className="text-sm font-medium text-[#64748B] dark:text-[#94A3B8]">
             Andhra Pradesh, India
@@ -36,10 +41,10 @@ export function Education() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.48, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className={`relative overflow-hidden rounded-[24px] border p-8 sm:p-10 shadow-editorial ${
+              className={`relative overflow-hidden rounded-[24px] border p-8 sm:p-10 shadow-editorial transition-all duration-300 ${
                 edu.isCurrent
                   ? 'lg:col-span-7 border-[#14213D] bg-[#0B1426] text-[#F8F5E9]'
-                  : 'lg:col-span-5 border-[#E5E1D5] dark:border-[#243653] bg-[#FFFFFF] dark:bg-[#14213D]/70 text-[#0B1426] dark:text-[#F8F5E9]'
+                  : 'lg:col-span-5 border-[#E5E1D5] border-t-[3px] border-t-[#0B1426] dark:border-[#243653] dark:border-t-[#F8F5E9] bg-[#FFFFFF] dark:bg-[#14213D]/70 text-[#0B1426] dark:text-[#F8F5E9] hover:-translate-y-1 hover:border-[#14213D]/35 hover:border-t-[#0B1426] hover:shadow-editorial-lg'
               }`}
             >
               {edu.isCurrent && (
@@ -62,7 +67,7 @@ export function Education() {
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
                         edu.isCurrent
                           ? 'bg-[#F8F5E9]/14 text-[#F8F5E9]'
-                          : 'bg-[#F8F5E9] dark:bg-[#0B1426] text-[#14213D] dark:text-[#F8F5E9]'
+                          : 'border border-[#0B1426]/15 bg-[#F8F5E9] dark:bg-[#0B1426] text-[#14213D] dark:text-[#F8F5E9]'
                       }`}
                     >
                       <GraduationCap className="h-4 w-4" aria-hidden="true" />

@@ -92,10 +92,10 @@ h4,
   animation-play-state: paused;
 }
 
-/* Delicate paper grain texture using pure CSS radial dots */
+/* Delicate paper grain texture using pure CSS radial dots in deep navy */
 .ivory-grain {
-  background-image: radial-gradient(rgba(20, 33, 61, 0.045) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-image: radial-gradient(rgba(11, 20, 38, 0.04) 1.1px, transparent 1.1px);
+  background-size: 22px 22px;
 }
 
 .dark .ivory-grain {

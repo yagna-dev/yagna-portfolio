@@ -6,7 +6,7 @@ const heroHighlights = [
   { value: '8.38', unit: '/ 10', label: 'B.Tech CSE CGPA' },
   { value: '1st Place', unit: 'Hackathon', label: 'KIET × 1M1B with IBM' },
   { value: 'Certified', unit: 'Salesforce', label: 'Platform Developer I' },
-  { value: '16', unit: 'Credentials', label: 'Cloud, AI & Security' },
+  { value: '3 Virtual', unit: 'Internships', label: 'IBM · ServiceNow · APSCHE' },
 ] as const;
 
 export function Hero() {
@@ -35,9 +35,13 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 w-full max-w-full overflow-hidden flex flex-col justify-center rounded-[28px] border border-[#14213D]/14 bg-[rgba(248,245,233,0.92)] backdrop-blur-lg p-6 sm:p-8 lg:px-10 lg:py-7 shadow-editorial"
+            className="relative lg:col-span-7 w-full max-w-full overflow-hidden flex flex-col justify-center rounded-[28px] border border-[#14213D]/14 bg-[rgba(248,245,233,0.92)] backdrop-blur-lg p-6 sm:p-8 lg:px-10 lg:py-7 shadow-editorial"
           >
-            <div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(11,20,38,0.035)_1px,transparent_1px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_at_top_right,black_25%,transparent_80%)]"
+            />
+            <div className="relative z-10">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#14213D]/85">
                 <span>Hello, I&apos;m</span>
                 <span aria-hidden="true" className="hidden sm:inline text-[#64748B]">
