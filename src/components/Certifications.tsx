@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Award, ExternalLink, FileCheck2, X } from 'lucide-react';
+import { Award, ExternalLink, FileCheck2, Plus, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   certificationDomains,
@@ -13,6 +13,9 @@ import { filterCertifications, isValidExternalUrl } from '../utils/portfolioFilt
 export function Certifications() {
   const [selectedDomain, setSelectedDomain] = useState<CertificationDomain | 'All'>('All');
   const [activeCert, setActiveCert] = useState<CertificationItem | null>(null);
+  const [expandedInternshipId, setExpandedInternshipId] = useState<string | null>(
+    virtualInternshipsData[0]?.id ?? null,
+  );
 
   const availableDomains = useMemo(
     () =>
@@ -51,7 +54,7 @@ export function Certifications() {
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#64748B] dark:text-[#94A3B8]">
-              06 · Credentials
+              05 · Credentials
             </p>
             <h2
               id="certifications-heading"
@@ -160,83 +163,147 @@ export function Certifications() {
           })}
         </div>
 
-        {/* Virtual Internships subsection */}
-        <div
-          id="virtual-internships"
-          className="mt-16 border-t border-[#E5E1D5] dark:border-[#21324F] pt-12"
-        >
-          <div className="rounded-2xl border border-[#E5E1D5] dark:border-[#21324F] bg-[#F8F5E9]/50 dark:bg-[#0B1426]/60 p-6 sm:p-8 lg:p-10">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#64748B] dark:text-[#94A3B8]">
-                  Hands-On Experience
-                </p>
-                <h3 className="font-display mt-2 text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0B1426] dark:text-[#F8F5E9]">
-                  Virtual Internships
-                </h3>
-              </div>
-              <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8] tabular-nums">
-                {virtualInternshipsData.length}{' '}
-                {virtualInternshipsData.length === 1 ? 'internship' : 'internships'}
-              </span>
+        {/* Virtual Internships subsection — interactive expanding editorial ledger */}
+        <div id="virtual-internships" className="mt-20 pt-2">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="h-[1.5px] w-7 bg-[#14213D]" />
+              <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#14213D]">
+                Hands-On Experience
+              </p>
             </div>
+            <h3 className="font-display mt-2.5 text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] text-[#0B1426]">
+              Virtual Internships
+            </h3>
+          </div>
 
-            <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {virtualInternshipsData.map((internship, idx) => {
-                const hasLink = isValidExternalUrl(internship.credentialUrl);
-                const indexLabel = String(idx + 1).padStart(2, '0');
-                return (
-                  <article
-                    key={internship.id}
-                    className="group relative overflow-hidden flex flex-col justify-between rounded-xl border border-[#1E2F4D] bg-[#0B1426] p-6 sm:p-7 text-[#F8F5E9] transition-all duration-200 hover:-translate-y-1 hover:border-[#F8F5E9]/40 hover:shadow-[0_18px_36px_-18px_rgba(11,20,38,0.55)]"
+          <div className="mt-10 border-t-[1.5px] border-[#0B1426]/20">
+            {virtualInternshipsData.map((internship, idx) => {
+              const isExpanded = expandedInternshipId === internship.id;
+              const hasLink = isValidExternalUrl(internship.credentialUrl);
+              const indexLabel = String(idx + 1).padStart(2, '0');
+              const panelId = `internship-panel-${internship.id}`;
+              const triggerId = `internship-trigger-${internship.id}`;
+
+              return (
+                <div
+                  key={internship.id}
+                  className={`border-b-[1.5px] transition-all duration-300 ${
+                    isExpanded
+                      ? 'border-[#0B1426] bg-[#0B1426] text-[#F8F5E9]'
+                      : 'border-[#0B1426]/20 bg-transparent text-[#0B1426] hover:bg-[#0B1426]/[0.04]'
+                  }`}
+                >
+                  <button
+                    id={triggerId}
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={panelId}
+                    onClick={() =>
+                      setExpandedInternshipId((prev) =>
+                        prev === internship.id ? null : internship.id,
+                      )
+                    }
+                    className="group flex w-full flex-col gap-4 px-4 py-6 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#14213D] sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-7 sm:py-7"
                   >
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(248,245,233,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(248,245,233,0.05)_1px,transparent_1px)] [background-size:28px_28px]"
-                    />
+                    <div className="flex items-start gap-5 sm:items-center sm:gap-8">
+                      <span
+                        className={`font-display w-12 shrink-0 text-4xl font-bold leading-none tracking-[-0.04em] tabular-nums transition-colors duration-300 sm:w-16 sm:text-5xl lg:text-[54px] ${
+                          isExpanded ? 'text-[#F8F5E9]' : 'text-[#0B1426]/25'
+                        }`}
+                      >
+                        {indexLabel}
+                      </span>
 
-                    <div className="relative z-10">
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="inline-flex h-7 w-9 items-center justify-center rounded-md border border-[#F8F5E9]/35 text-[11px] font-semibold tracking-[0.08em] text-[#F8F5E9] tabular-nums">
-                          {indexLabel}
-                        </span>
-                        <span className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#CBD5E1]/85">
-                          {internship.domain}
-                        </span>
+                      <div
+                        className={`transition-transform duration-200 ${
+                          isExpanded ? '' : 'group-hover:translate-x-1'
+                        }`}
+                      >
+                        <h4
+                          className={`font-display text-lg font-bold leading-[1.25] tracking-[-0.02em] transition-colors duration-300 sm:text-xl lg:text-[22px] ${
+                            isExpanded ? 'text-[#F8F5E9]' : 'text-[#0B1426]'
+                          }`}
+                        >
+                          {internship.title}
+                        </h4>
+                        <p
+                          className={`mt-1 text-xs font-medium transition-colors duration-300 sm:text-[13px] ${
+                            isExpanded ? 'text-[#F8F5E9]/75' : 'text-[#14213D]/70'
+                          }`}
+                        >
+                          {internship.issuer}
+                        </p>
                       </div>
-
-                      <h4 className="font-display mt-5 text-[17px] font-bold leading-[1.3] text-[#F8F5E9]">
-                        {internship.title}
-                      </h4>
-
-                      <p className="mt-2 text-xs font-medium text-[#CBD5E1]">
-                        {internship.issuer}
-                      </p>
                     </div>
 
-                    <div className="relative z-10 mt-7 flex items-center justify-between gap-3 border-t border-[#F8F5E9]/15 pt-4">
-                      <span className="text-[11px] text-[#CBD5E1]/80 tabular-nums">
+                    <div className="flex items-center justify-between gap-4 pl-[68px] sm:justify-end sm:pl-0 sm:shrink-0">
+                      <span
+                        className={`inline-flex items-center rounded-full border px-3.5 py-1 text-[11px] font-medium tracking-[0.02em] tabular-nums whitespace-nowrap transition-colors duration-300 ${
+                          isExpanded
+                            ? 'border-[#F8F5E9]/25 bg-[#14213D] text-[#F8F5E9]/90'
+                            : 'border-[#0B1426]/20 bg-[#F8F5E9]/80 text-[#14213D]'
+                        }`}
+                      >
                         {internship.completionDate ?? 'Date pending'}
                       </span>
 
-                      {hasLink && (
-                        <a
-                          href={internship.credentialUrl!}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#F8F5E9] underline decoration-[#F8F5E9]/35 underline-offset-4 hover:decoration-[#F8F5E9] whitespace-nowrap shrink-0 transition-colors"
-                        >
-                          <span>View Certificate</span>
-                          <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
-                            →
-                          </span>
-                        </a>
-                      )}
+                      <span
+                        aria-hidden="true"
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                          isExpanded
+                            ? 'border-[#F8F5E9]/35 bg-[#F8F5E9]/10 text-[#F8F5E9]'
+                            : 'border-[#0B1426]/20 text-[#0B1426] group-hover:border-[#0B1426]'
+                        }`}
+                      >
+                        <Plus
+                          className={`h-4 w-4 transition-transform duration-300 ${
+                            isExpanded ? 'rotate-45' : ''
+                          }`}
+                        />
+                      </span>
                     </div>
-                  </article>
-                );
-              })}
-            </div>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={triggerId}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-4 pb-7 pt-0 sm:pl-[124px] sm:pr-7 sm:pb-8">
+                          {internship.description && (
+                            <p className="max-w-2xl text-[14.5px] leading-[1.72] text-[#F8F5E9]/82 sm:text-[15px]">
+                              {internship.description}
+                            </p>
+                          )}
+
+                          {hasLink && (
+                            <div className="mt-5">
+                              <a
+                                href={internship.credentialUrl!}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#F8F5E9] px-5 py-2 text-xs font-semibold text-[#0B1426] transition-colors hover:bg-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8F5E9]"
+                              >
+                                <span>View Certificate</span>
+                                <span aria-hidden="true">→</span>
+                              </a>
+                            </div>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

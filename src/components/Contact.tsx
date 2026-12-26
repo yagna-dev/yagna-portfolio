@@ -99,7 +99,7 @@ export function Contact() {
           <div className="flex flex-col justify-between p-8 sm:p-11 lg:col-span-5 lg:border-r lg:border-[#243653]">
             <div>
               <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#94A3B8]">
-                09 · Contact
+                08 · Contact
               </p>
               <h2
                 id="contact-heading"

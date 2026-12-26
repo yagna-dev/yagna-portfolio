@@ -13,6 +13,7 @@ export interface CertificationItem {
   completionDate: string | null;
   credentialUrl: string | null;
   certificateImageUrl: string | null;
+  description?: string;
 }
 
 export const certificationDomains: ReadonlyArray<CertificationDomain | 'All'> = [
@@ -49,7 +50,7 @@ export const certificationsData: CertificationItem[] = [
     title: 'Microsoft Certified: Fabric Data Engineer Associate',
     issuer: 'Microsoft',
     domain: 'AI & Data',
-    completionDate: null,
+    completionDate: '2026',
     credentialUrl:
       'https://drive.google.com/file/d/1A024TWMrXy5onV6zHV5oG6owymy-128k/view?usp=drivesdk',
     certificateImageUrl: null,
@@ -59,7 +60,7 @@ export const certificationsData: CertificationItem[] = [
     title: 'AI Skills Passport',
     issuer: 'EY & Microsoft',
     domain: 'AI & Data',
-    completionDate: null,
+    completionDate: '2026',
     credentialUrl:
       'https://drive.google.com/file/d/1-vEdGJB_X2f1QvORiU9TNnkeF4_OM1RU/view?usp=drivesdk',
     certificateImageUrl: null,
@@ -73,6 +74,8 @@ export const virtualInternshipsData: CertificationItem[] = [
     issuer: '1M1B & IBM SkillsBuild',
     domain: 'AI & Data',
     completionDate: 'May – July 2025',
+    description:
+      'Completed a structured virtual internship with 1M1B and IBM SkillsBuild focused on AI, data concepts, and practical problem-solving.',
     credentialUrl:
       'https://drive.google.com/file/d/1stV8MwO0rCTlC7fipg5K6B7vYQ8T0lp1/view?usp=drivesdk',
     certificateImageUrl: null,
@@ -83,6 +86,8 @@ export const virtualInternshipsData: CertificationItem[] = [
     issuer: 'ServiceNow',
     domain: 'Cloud & Platform',
     completionDate: 'May – July 2025',
+    description:
+      'Explored cloud workflow automation, enterprise platform fundamentals, and guided hands-on modules through ServiceNow.',
     credentialUrl:
       'https://drive.google.com/file/d/1LXIC4b24li3DPEv0q4sk795BSNFgwFRy/view?usp=drivesdk',
     certificateImageUrl: null,
@@ -93,6 +98,8 @@ export const virtualInternshipsData: CertificationItem[] = [
     issuer: 'CSC India (Council for Skills and Competencies) under APSCHE',
     domain: 'Cloud & Platform',
     completionDate: 'May – July 2025',
+    description:
+      'Completed a virtual internship program introducing quantum computing fundamentals under APSCHE and CSC India.',
     credentialUrl:
       'https://drive.google.com/file/d/1h62Av6MwOtzrJ4iFP8WB8gqYKDqaeeCg/view?usp=drivesdk',
     certificateImageUrl: null,

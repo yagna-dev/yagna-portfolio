@@ -16,7 +16,7 @@ export function Achievements() {
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         <div className="border-b border-[#0B1426]/10 dark:border-[#21324F] pb-6">
           <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#64748B] dark:text-[#94A3B8]">
-            07 · Recognition
+            06 · Recognition
           </p>
           <h2
             id="achievements-heading"

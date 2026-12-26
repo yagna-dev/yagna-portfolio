@@ -19,7 +19,7 @@ export function CodingProfiles() {
         <div className="flex flex-col gap-4 border-b border-[#0B1426]/10 dark:border-[#21324F] pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#64748B] dark:text-[#94A3B8]">
-              08 · Profiles
+              07 · Profiles
             </p>
             <h2
               id="profiles-heading"
