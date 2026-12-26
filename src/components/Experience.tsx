@@ -36,14 +36,19 @@ export function Experience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.42, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                className="grid grid-cols-1 gap-4 rounded-2xl border border-[#E5E1D5] dark:border-[#243653] bg-[#F8F5E9]/45 dark:bg-[#14213D]/55 p-6 sm:grid-cols-12 sm:gap-6 sm:p-7 transition-all duration-200 hover:bg-[#F8F5E9] dark:hover:bg-[#14213D]/90 hover:border-[#14213D]/25 dark:hover:border-[#F8F5E9]/30"
+                className="relative overflow-hidden grid grid-cols-1 gap-4 rounded-2xl border border-[#E5E1D5] border-l-4 border-l-[#0B1426] dark:border-[#243653] dark:border-l-[#F8F5E9] bg-[#F8F5E9]/45 dark:bg-[#14213D]/55 p-6 sm:grid-cols-12 sm:gap-6 sm:p-7 transition-all duration-200 hover:bg-[#F8F5E9] dark:hover:bg-[#14213D]/90 hover:border-[#14213D]/40 hover:border-l-[#0B1426] dark:hover:border-[#F8F5E9]/30 dark:hover:border-l-[#F8F5E9]"
               >
-                <div className="sm:col-span-4 flex flex-col justify-between">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 right-0 h-36 w-56 bg-[radial-gradient(rgba(11,20,38,0.05)_1.25px,transparent_1.25px)] [background-size:12px_12px] [mask-image:radial-gradient(ellipse_at_top_right,black_20%,transparent_75%)] dark:bg-[radial-gradient(rgba(248,245,233,0.05)_1.25px,transparent_1.25px)]"
+                />
+
+                <div className="relative z-10 sm:col-span-4 flex flex-col justify-between">
                   <div>
-                    <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#64748B] dark:text-[#94A3B8]">
+                    <span className="inline-flex items-center rounded-full bg-[#0B1426] px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#F8F5E9] dark:bg-[#F8F5E9] dark:text-[#0B1426]">
                       {entry.kind}
-                    </p>
-                    <p className="mt-1.5 text-sm font-semibold text-[#14213D] dark:text-[#F8F5E9] tabular-nums">
+                    </span>
+                    <p className="mt-2 text-sm font-semibold text-[#14213D] dark:text-[#F8F5E9] tabular-nums">
                       {entry.period}
                     </p>
                   </div>
@@ -52,7 +57,7 @@ export function Experience() {
                   </p>
                 </div>
 
-                <div className="sm:col-span-8 sm:border-l sm:border-[#E5E1D5] dark:sm:border-[#243653] sm:pl-6">
+                <div className="relative z-10 sm:col-span-8 sm:border-l sm:border-[#E5E1D5] dark:sm:border-[#243653] sm:pl-6">
                   <h3 className="font-display text-lg sm:text-xl font-bold tracking-[-0.015em] text-[#0B1426] dark:text-[#FFFFFF]">
                     {entry.title}
                   </h3>

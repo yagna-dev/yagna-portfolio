@@ -94,14 +94,17 @@ export function Certifications() {
             return (
               <article
                 key={cert.id}
-                className="group flex flex-col justify-between rounded-2xl border border-[#E5E1D5] dark:border-[#243653] bg-[#F8F5E9]/55 dark:bg-[#14213D]/60 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F8F5E9] dark:hover:bg-[#14213D]/95 hover:border-[#14213D]/30 dark:hover:border-[#F8F5E9]/35"
+                className="group flex flex-col justify-between rounded-xl border border-[#E5E1D5] border-t-[3px] border-t-[#0B1426] bg-[#FFFFFF] dark:border-[#243653] dark:border-t-[#F8F5E9] dark:bg-[#14213D]/60 p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#14213D]/40 hover:border-t-[#0B1426] hover:shadow-[0_14px_30px_-14px_rgba(11,20,38,0.18)] dark:hover:border-[#F8F5E9]/35 dark:hover:border-t-[#F8F5E9]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#64748B] dark:text-[#94A3B8]">
+                    <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#64748B] dark:text-[#94A3B8]">
                       {cert.domain}
                     </span>
-                    <Award className="h-4 w-4 shrink-0 text-[#14213D]/60 dark:text-[#F8F5E9]/60" aria-hidden="true" />
+                    <Award
+                      className="h-4 w-4 shrink-0 text-[#14213D]/65 dark:text-[#F8F5E9]/65 transition-colors duration-200 group-hover:text-[#0B1426] dark:group-hover:text-[#F8F5E9]"
+                      aria-hidden="true"
+                    />
                   </div>
 
                   <h3 className="font-display mt-3.5 text-[16px] font-bold leading-[1.3] text-[#0B1426] dark:text-[#F8F5E9]">
@@ -113,8 +116,8 @@ export function Certifications() {
                   </p>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#E5E1D5] dark:border-[#243653] pt-3.5">
-                  <span className="text-xs text-[#64748B] dark:text-[#94A3B8] tabular-nums">
+                <div className="mt-6 flex items-center justify-between gap-2 border-t border-[#E5E1D5]/70 dark:border-[#243653] pt-3.5">
+                  <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular-nums truncate">
                     {cert.completionDate ?? 'Date pending'}
                   </span>
 
@@ -123,17 +126,23 @@ export function Certifications() {
                       href={cert.credentialUrl!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-semibold text-[#0B1426] underline decoration-[#14213D]/30 underline-offset-4 hover:decoration-[#0B1426] dark:text-[#F8F5E9] dark:decoration-[#F8F5E9]/35 dark:hover:decoration-[#F8F5E9] whitespace-nowrap shrink-0 transition-colors"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B1426] underline decoration-[#14213D]/35 underline-offset-4 hover:decoration-[#0B1426] dark:text-[#F8F5E9] dark:decoration-[#F8F5E9]/35 dark:hover:decoration-[#F8F5E9] whitespace-nowrap shrink-0 transition-colors"
                     >
-                      View Certificate
+                      <span>View Certificate</span>
+                      <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
+                        →
+                      </span>
                     </a>
                   ) : (
                     <button
                       type="button"
                       onClick={() => setActiveCert(cert)}
-                      className="text-xs font-semibold text-[#0B1426] underline decoration-[#14213D]/30 underline-offset-4 hover:decoration-[#0B1426] dark:text-[#F8F5E9] dark:decoration-[#F8F5E9]/35 dark:hover:decoration-[#F8F5E9] whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B1426] underline decoration-[#14213D]/35 underline-offset-4 hover:decoration-[#0B1426] dark:text-[#F8F5E9] dark:decoration-[#F8F5E9]/35 dark:hover:decoration-[#F8F5E9] whitespace-nowrap shrink-0 transition-colors"
                     >
-                      View Certificate
+                      <span>View Certificate</span>
+                      <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
+                        →
+                      </span>
                     </button>
                   )}
                 </div>
@@ -147,65 +156,78 @@ export function Certifications() {
           id="virtual-internships"
           className="mt-16 border-t border-[#E5E1D5] dark:border-[#21324F] pt-12"
         >
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#64748B] dark:text-[#94A3B8]">
-                Hands-On Programs
-              </p>
-              <h3 className="font-display mt-2 text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0B1426] dark:text-[#F8F5E9]">
-                Virtual Internships
-              </h3>
+          <div className="rounded-2xl border border-[#E5E1D5] dark:border-[#21324F] bg-[#F8F5E9]/50 dark:bg-[#0B1426]/60 p-6 sm:p-8 lg:p-10">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#64748B] dark:text-[#94A3B8]">
+                  Hands-On Experience
+                </p>
+                <h3 className="font-display mt-2 text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0B1426] dark:text-[#F8F5E9]">
+                  Virtual Internships
+                </h3>
+              </div>
+              <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8] tabular-nums">
+                {virtualInternshipsData.length}{' '}
+                {virtualInternshipsData.length === 1 ? 'internship' : 'internships'}
+              </span>
             </div>
-            <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8] tabular-nums">
-              {virtualInternshipsData.length}{' '}
-              {virtualInternshipsData.length === 1 ? 'internship' : 'internships'}
-            </span>
-          </div>
 
-          <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {virtualInternshipsData.map((internship) => {
-              const hasLink = isValidExternalUrl(internship.credentialUrl);
-              return (
-                <article
-                  key={internship.id}
-                  className="group flex flex-col justify-between rounded-2xl border border-[#E5E1D5] dark:border-[#243653] bg-[#F8F5E9]/55 dark:bg-[#14213D]/60 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F8F5E9] dark:hover:bg-[#14213D]/95 hover:border-[#14213D]/30 dark:hover:border-[#F8F5E9]/35"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#64748B] dark:text-[#94A3B8]">
-                        {internship.domain}
-                      </span>
-                      <Award className="h-4 w-4 shrink-0 text-[#14213D]/60 dark:text-[#F8F5E9]/60" aria-hidden="true" />
+            <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {virtualInternshipsData.map((internship, idx) => {
+                const hasLink = isValidExternalUrl(internship.credentialUrl);
+                const indexLabel = String(idx + 1).padStart(2, '0');
+                return (
+                  <article
+                    key={internship.id}
+                    className="group relative overflow-hidden flex flex-col justify-between rounded-xl border border-[#1E2F4D] bg-[#0B1426] p-6 sm:p-7 text-[#F8F5E9] transition-all duration-200 hover:-translate-y-1 hover:border-[#F8F5E9]/40 hover:shadow-[0_18px_36px_-18px_rgba(11,20,38,0.55)]"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(248,245,233,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(248,245,233,0.05)_1px,transparent_1px)] [background-size:28px_28px]"
+                    />
+
+                    <div className="relative z-10">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="inline-flex h-7 w-9 items-center justify-center rounded-md border border-[#F8F5E9]/35 text-[11px] font-semibold tracking-[0.08em] text-[#F8F5E9] tabular-nums">
+                          {indexLabel}
+                        </span>
+                        <span className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#CBD5E1]/85">
+                          {internship.domain}
+                        </span>
+                      </div>
+
+                      <h4 className="font-display mt-5 text-[17px] font-bold leading-[1.3] text-[#F8F5E9]">
+                        {internship.title}
+                      </h4>
+
+                      <p className="mt-2 text-xs font-medium text-[#CBD5E1]">
+                        {internship.issuer}
+                      </p>
                     </div>
 
-                    <h4 className="font-display mt-3.5 text-[16px] font-bold leading-[1.3] text-[#0B1426] dark:text-[#F8F5E9]">
-                      {internship.title}
-                    </h4>
+                    <div className="relative z-10 mt-7 flex items-center justify-between gap-3 border-t border-[#F8F5E9]/15 pt-4">
+                      <span className="text-[11px] text-[#CBD5E1]/80 tabular-nums">
+                        {internship.completionDate ?? 'Date pending'}
+                      </span>
 
-                    <p className="mt-2 text-xs font-medium text-[#243653]/85 dark:text-[#CBD5E1]">
-                      {internship.issuer}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#E5E1D5] dark:border-[#243653] pt-3.5">
-                    <span className="text-xs text-[#64748B] dark:text-[#94A3B8] tabular-nums">
-                      {internship.completionDate ?? 'Date pending'}
-                    </span>
-
-                    {hasLink && (
-                      <a
-                        href={internship.credentialUrl!}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-semibold text-[#0B1426] underline decoration-[#14213D]/30 underline-offset-4 hover:decoration-[#0B1426] dark:text-[#F8F5E9] dark:decoration-[#F8F5E9]/35 dark:hover:decoration-[#F8F5E9] whitespace-nowrap shrink-0 transition-colors"
-                      >
-                        View Certificate
-                      </a>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
+                      {hasLink && (
+                        <a
+                          href={internship.credentialUrl!}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#F8F5E9] underline decoration-[#F8F5E9]/35 underline-offset-4 hover:decoration-[#F8F5E9] whitespace-nowrap shrink-0 transition-colors"
+                        >
+                          <span>View Certificate</span>
+                          <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
+                            →
+                          </span>
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
